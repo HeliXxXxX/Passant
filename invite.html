@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Passant invite landing page.
+  Host this (e.g. GitHub Pages, same place as the privacy policy). Once live, change the app's
+  INVITE share text (FriendsActivity) to:  https://YOUR-HOST/invite.html?uid=<uid>&name=<name>
+  The page deep-links into the app (chesswidget://friend) when installed, else sends to Play.
+  Later upgrade: add an https intent-filter + assetlinks.json for true one-tap App Links.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passant — friend invite</title>
+<style>
+  body{margin:0;background:#0C0D0F;color:#E8EAF0;font-family:system-ui,sans-serif;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+  .card{padding:32px;max-width:340px}
+  .mark{font-size:40px}
+  h1{font-size:22px;letter-spacing:1px;margin:12px 0 4px}
+  .name{color:#7FB800;font-weight:700;font-size:18px;margin:16px 0 4px;word-break:break-word}
+  p{color:#8b90a3;font-size:14px;line-height:1.5}
+  a.btn{display:block;background:#7FB800;color:#0C0D0F;font-weight:700;text-decoration:none;
+        border-radius:12px;padding:14px;margin-top:18px;font-size:14px;letter-spacing:1px}
+  a.ghost{background:transparent;color:#E8EAF0;border:1px solid #2c2f3d}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">♟</div>
+    <h1>PASSANT</h1>
+    <p>Chess on your home screen.</p>
+    <div class="name" id="who">A friend</div>
+    <p>wants to play chess with you.</p>
+    <a class="btn" id="open" href="#">OPEN IN PASSANT</a>
+    <a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.passant">GET THE APP</a>
+    <p style="font-size:12px;margin-top:16px">Have the app? Tap "Open in Passant" to accept.<br>
+       New here? Install first, then tap this link again.</p>
+  </div>
+  <script>
+    var q = new URLSearchParams(location.search);
+    var uid = q.get("uid") || "";
+    var name = q.get("name") || "A friend";
+    document.getElementById("who").textContent = name;
+    document.getElementById("open").href =
+      "chesswidget://friend?uid=" + encodeURIComponent(uid) + "&name=" + encodeURIComponent(name);
+  </script>
+</body>
+</html>
